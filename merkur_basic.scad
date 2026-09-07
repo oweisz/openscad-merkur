@@ -1342,6 +1342,12 @@ module M2006(color="red"){
   }
 }
 
+//  2010 - U strip 2-5-2 holes
+//  $fn=30;M2010();
+module M2010(color="red"){
+  color(color)T1_u_strip(x=10,y=82.3,z=11.7,th=.8,yh=8,zh=1,zd=7);
+}
+
 //  2016 - half circle 70 mm, plastic
 //  $fn=30;M2016();
 module M2016(){
@@ -1647,6 +1653,17 @@ module M2050(){
     difference(){
       cylinder(h=7.6,d=8);
       translate([0,0,-0.05])T1_hole(th=7.7);
+    }
+  }
+}
+
+//  2052 - shaft flat thick
+//  $fn=30;M2052();
+module M2052(){
+  color("Silver"){
+    difference(){
+      cylinder(h=7.6*2,d=8);
+      translate([0,0,-0.05])T1_hole(th=7.7*3);
     }
   }
 }
