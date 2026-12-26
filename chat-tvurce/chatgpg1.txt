@@ -1,0 +1,16 @@
+Pokračujeme v projektu openscad-merkur:
+https://github.com/oweisz/openscad-merkur
+
+Hlavním cílem je vytvořit parametrickou digitální stavebnici Merkur pro virtuální stavění v OpenSCAD.
+
+Zvolená koncepce je kombinace OpenSCAD geometrického jádra a budoucího grafického editoru.
+
+Zachovat zpětnou kompatibilitu se stávajícími moduly M####().
+
+První úkol: navrhnout a implementovat prototyp merkur_connectors.scad, který bude definovat připojovací body katalogových dílů a umožní automatické spojování.
+
+Začít třemi díly: rovným páskem, úhelníkem a šroubem.
+
+Nejdříve znovu projdi aktuální obsah GitHub repozitáře, ověř předchozí zjištění a následně připrav konkrétní implementaci včetně testovacích SCAD souborů.
+
+Preferovat postupné změny, zachování kompatibility a ověřování skutečným vykreslením v OpenSCAD.

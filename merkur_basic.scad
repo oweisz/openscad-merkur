@@ -1985,7 +1985,7 @@ module M3061(){
 //  3062 - shaft 110 mm
 //  $fn=30;M3062();
 module M3062(){
-  T0_shaft(150);
+  T0_shaft(110);
 }
 
 //  3064 - shaft 100 mm

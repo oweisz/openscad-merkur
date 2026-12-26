@@ -100,7 +100,7 @@ module T0_dcc(th=1, dh=3.8){
 //  $fn=30;T1_strip(x=10,y=60,yh=2,th=1);
 module T1_strip(x=10, y=0, hole=5, th=1){
   ya=(y==0)?hole*10:y;
-  echo(ya);
+  //echo(ya);
   assert(ya>=10,"y must be >10");
   difference(){
     hull(){
@@ -288,56 +288,37 @@ module T1_strip45(th=1){
 //    ca - color add
 //  }
 // ex:
-//  $fn=30;T0_BT(4);
+//
+  $fn=30;T0_BT(4);
 module T0_BT(n=5, th=1){
-  xa=.1;
+  //xa=.1;
+  thi=th;
   dh=3.9;
-  module T0_B1(){
-    translate([-10,0,0])polyhedron(
-      points=[
-        [0,    7.5, 0], //0
-        [0,    10,  0], //1
-        [2.5,  10,  0], //2
-        [10,   2.5, 0], //3
-        [17.5, 10,  0], //4
-        [20,   10,  0], //5
-        [20,   7.5, 0], //6
-        [12.5, 0,   0], //7
-        [7.5,  0,   0], //8
-        [0,    7.5, th], //9
-        [0,    10,  th], //10
-        [2.5,  10,  th], //11
-        [10,   2.5, th], //12
-        [17.5, 10,  th], //13
-        [20,   10,  th], //14
-        [20,   7.5, th], //15
-        [12.5, 0,   th], //16
-        [7.5,  0,   th], //17
-      ],
-      faces=[
-        [0,1,2,3,4,5,6,7,8], //bottom
-        [9,10,11,12,13,14,15,16,17], //top
-        [0,9,10,1], //left
-        [1,10,11,2], //back1
-        [2,11,12,3], //back2
-        [3,12,13,4], //back3
-        [4,13,14,5], //back4
-        [5,14,15,6], //right
-        [6,15,16,7], //front1
-        [7,16,17,8], //front2
-        [8,17,9,0]  //front3
-      ]
-    );
+  module T0_B1() {
+  translate([-10, 0, 0])
+    linear_extrude(height = thi)
+      polygon([
+        [0,    7.5],
+        [0,    10],  
+        [2.5,  10],
+        [10,   2.5],
+        [17.5, 10],
+        [20,   10],
+        [20,   7.5],
+        [12.5, 0],
+        [7.5,  0]
+      ]);
   }
+
   difference(){
     union(){
       translate([-5,-5,0])cube([10,n*10,th]);
       translate([15,-5,0])for(i=[0:n-1])translate([0,i*10+(i%2*10),0])rotate([0,0,(i%2==0)?0:180])T0_B1();
-      translate([25,-5,0])cube([10,n*10,th]);
+      translate([25,-5,0])cube([10,n*10,thi]);
     }
     for(i=[0:10:(n-1)*10])translate([0,i,0]){
-      T1_hole(th=th);
-      translate([30,0,0])T1_hole(th=th);
+      T1_hole(th=thi);
+      translate([30,0,0])T1_hole(th=thi);
     }
   }  
 }
